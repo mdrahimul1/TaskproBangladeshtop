@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Task Pro BD - Premium App</title>
+    <!-- Google Fonts: Poppins & Hind Siliguri -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           💎 PREMIUM BLUE APP THEME
+        ========================================= */
+        :root {
+            --bg-body: #F0F4F8;
+            --bg-card: #FFFFFF;
+            --primary: #2563EB;
+            --primary-dark: #1E40AF;
+            --primary-light: #EFF6FF;
+            --secondary: #0F172A;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --radius-card: 24px;
+            --radius-pill: 50px;
+            --shadow-soft: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+            --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.04);
+            --gradient-main: linear-gradient(135deg, #2563EB, #1E40AF);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #E2E8F0; color: var(--text-dark); display: flex; justify-content: center; font-size: 14px; font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+
+        /* 📱 Auto Responsive Container */
+        #app-container {
+            width: 100%; max-width: 480px; min-height: 100vh; background: var(--bg-body);
+            position: relative; padding-bottom: 90px; overflow-x: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* 🎬 Page Animations */
+        .hidden { display: none !important; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .anim-fade-up { animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-zoom-in { animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* 🔝 Header Premium Glass */
+        .header {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            padding: 15px 20px; position: sticky; top: 0; z-index: 50;
+            display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 1px solid var(--border-light);
+        }
+        .header-title { font-size: 18px; font-weight: 800; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+        .header-right { display: flex; gap: 10px; align-items: center; }
+        .wallet-badge { background: var(--primary-light); color: var(--primary); border: 1px solid #BFDBFE; padding: 6px 14px; border-radius: var(--radius-pill); font-weight: 700; font-size: 14px; display:flex; align-items:center; gap:5px; }
+        .lang-btn { background: var(--secondary); color: white; border: none; padding: 6px 12px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12px; }
+
+        /* 📝 Forms & Inputs */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; font-weight: 600; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; padding-left: 5px; }
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }
+        input, select {
+            width: 100%; padding: 15px 15px 15px 50px; border: 2px solid var(--border-light); border-radius: 16px;
+            background: #F8FAFC; color: var(--text-dark); font-size: 14px; font-weight: 500; transition: 0.3s;
+        }
+        select { padding-left: 20px; }
+        input:focus, select:focus { border-color: var(--primary); background: #FFF; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); outline: none; }
+        .input-wrapper input:focus + i { color: var(--primary); }
+
+        /* 🔘 Buttons */
+        .btn {
+            width: 100%; padding: 15px; border: none; border-radius: 16px;
+            background: var(--primary); color: white; font-weight: 700; font-size: 15px;
+            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+            transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn:active { transform: scale(0.96); box-shadow: none; }
+        .btn-outline { background: white; color: var(--secondary); border: 2px solid var(--border-light); box-shadow: none; }
+        .btn-success { background: var(--success); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); }
+        .btn:disabled { background: #CBD5E1; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* 📄 Cards & Dashboard */
+        .page-content { padding: 15px; }
+        .card { background: var(--bg-card); border-radius: var(--radius-card); padding: 20px; margin-bottom: 15px; box-shadow: var(--shadow-card); border: 1px solid var(--border-light); }
+        
+        .balance-card { background: var(--gradient-main); border-radius: var(--radius-card); padding: 30px 20px; color: white; text-align: center; box-shadow: var(--shadow-soft); position: relative; overflow: hidden; margin-bottom: 15px; }
+        .balance-card h4 { font-weight: 500; font-size: 13px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .balance-card h1 { font-weight: 800; font-size: 42px; line-height: 1; }
+        
+        /* Gradients for Special Pages */
+        .grad-fb { background: linear-gradient(135deg, #1877F2, #0A58CA); }
+        .grad-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+        .grad-gmail { background: linear-gradient(135deg, #EA4335, #B31404); }
+        .bg-icon { position: absolute; right: -20px; bottom: -20px; font-size: 120px; opacity: 0.1; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .stat-box { background: var(--bg-card); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--border-light); box-shadow: var(--shadow-card); }
+        .stat-box h3 { font-size: 20px; font-weight: 800; color: var(--secondary); margin-top: 5px; }
+
+        /* 📱 Quick Menu Grid */
+        .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+        .menu-item { background: var(--bg-card); border-radius: 18px; padding: 15px 5px; display: flex; flex-direction: column; align-items: center; gap: 10px; border: 1px solid var(--border-light); cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-card); }
+        .menu-item i { font-size: 24px; }
+        .menu-item span { font-size: 11px; font-weight: 700; color: var(--text-dark); text-align: center; }
+        .menu-item:active { transform: scale(0.92); border-color: var(--primary); background: var(--primary-light); }
+
+        /* 🛡️ Strong History System */
+        .history-filters { display:flex; gap:10px; margin-bottom:15px; overflow-x:auto; padding-bottom:5px; scrollbar-width: none; }
+        .history-filters::-webkit-scrollbar { display: none; }
+        .h-tab { padding: 8px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; background: white; border: 1px solid var(--border-light); color: var(--text-muted); cursor: pointer; transition: 0.3s; }
+        .h-tab.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
+        
+        .history-item { border: 1px solid var(--border-light); border-radius: 16px; padding: 15px; display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); margin-bottom: 10px; }
+        .h-info h4 { font-size: 14px; font-weight: 700; color: var(--secondary); margin-bottom: 2px; }
+        .h-info p { font-size: 12px; color: var(--text-muted); }
+        .badge { padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-block; }
+        .badge-pending { background: #FEF3C7; color: #D97706; }
+        .badge-approved { background: #D1FAE5; color: #059669; }
+        .badge-rejected { background: #FEE2E2; color: #DC2626; }
+
+        /* 📍 Bottom Nav */
+        .bottom-nav {
+            position: fixed; bottom: 0; width: 100%; max-width: 480px; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 15px 0 20px; 
+            border-top: 1px solid var(--border-light); z-index: 100;
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-muted); cursor: pointer; transition: 0.3s; width: 25%; }
+        .nav-item i { font-size: 20px; transition: 0.3s; }
+        .nav-item span { font-size: 11px; font-weight: 600; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { transform: translateY(-3px); font-size: 22px; }
+
+        /* 🔴 Modals & Overlays */
+        .full-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-body); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
+        .closed-box { background: #FFF; border: 2px dashed var(--danger); padding: 30px; border-radius: 20px; text-align: center; margin-top: 20px; }
+        
+        .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px); }
+        .modal-content { width: 90%; max-width: 360px; background: var(--bg-card); border-radius: 24px; padding: 25px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        
+        .loader { border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Task Item Box */
+        .task-box { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-light); margin-bottom: 15px; overflow: hidden; box-shadow: var(--shadow-card); }
+        .task-img { width: 100%; height: 130px; object-fit: cover; background: #F1F5F9; }
+        .task-content { padding: 15px; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- 🛠️ Maintenance Screen -->
+    <div id="maintenance-screen" class="full-overlay hidden">
+        <i class="fas fa-tools" style="font-size: 70px; color: var(--primary); margin-bottom: 20px;"></i>
+        <h2 style="font-size: 24px; font-weight: 800;" class="lang" data-en="System Upgrade 🛠️" data-bn="সিস্টেম আপডেট চলছে 🛠️">System Upgrade 🛠️</h2>
+        <p style="color: var(--text-muted); margin-top: 10px; font-weight:500;" class="lang" data-en="App is under maintenance to bring new features. Please check back later." data-bn="অ্যাপটির আপডেট কাজ চলছে। দয়া করে কিছুক্ষণ পর চেষ্টা করুন।">App is under maintenance.</p>
+    </div>
+
+    <!-- 🚫 Banned Screen -->
+    <div id="banned-screen" class="full-overlay hidden">
+        <i class="fas fa-user-slash" style="font-size: 70px; color: var(--danger); margin-bottom: 20px;"></i>
+        <h2 style="font-size: 24px; font-weight: 800; color: var(--danger);" class="lang" data-en="Account Blocked" data-bn="একাউন্ট ব্যান্ড">Account Blocked 🚫</h2>
+        <p class="text-muted mt-1" style="font-weight:500;" class="lang" data-en="Your account has been restricted by the admin." data-bn="আপনার একাউন্টটি অ্যাডমিন দ্বারা ব্লক করা হয়েছে।">Your account is restricted.</p>
+        <button class="btn btn-outline mt-2" onclick="logout()">Logout / Change Account</button>
+    </div>
+
+    <!-- 🔐 Authentication -->
+    <div id="auth-screen" class="anim-fade-up">
+        <div style="background: var(--gradient-main); padding: 50px 20px 30px; text-align: center; color: white; border-bottom-left-radius: 40px; box-shadow: var(--shadow-soft);">
+            <i class="fas fa-shield-check" style="font-size: 45px; margin-bottom: 10px;"></i>
+            <h1 style="font-weight: 800; font-size: 28px;">Task Pro BD</h1>
+            <p style="font-weight: 500; opacity: 0.9;" class="lang" data-en="Trusted Earning Platform" data-bn="ট্রাস্টেড আয়ের মাধ্যম">Trusted Earning Platform</p>
+        </div>
+        
+        <div style="padding: 30px 25px;">
+            <!-- Login -->
+            <div id="login-form">
+                <h2 style="font-weight:800; font-size:24px; color: var(--secondary);" class="lang" data-en="Welcome Back 👋" data-bn="স্বাগতম 👋">আপনাকে আবার স্বাগতম  নতুন আপডেট 👋</h2>
+                <div class="form-group mt-2"><div class="input-wrapper"><i class="fas fa-envelope"></i><input type="email" id="log-email" placeholder="Email Address"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="log-pass" placeholder="Password"></div></div>
+                <button class="btn mt-2" onclick="login()" id="btn-login"><span class="lang" data-en="Login Securely" data-bn="লগিন করুন">লগইন করুন</span> <i class="fas fa-arrow-right"></i></button>
+                <p class="text-center mt-2" style="font-weight:600; font-size:13px; margin-top:20px; color:var(--text-muted);">নতুন হলে? <span style="color:var(--primary); cursor:pointer; font-weight:800;" onclick="toggleAuth()">রেজিস্ট্রেশন করুন</span></p>
+            </div>
+
+            <!-- Register -->
+            <div id="register-form" class="hidden">
+                <h2 style="font-weight:800; font-size:24px; color: var(--secondary);" class="lang" data-en="Join Us 🚀" data-bn="একাউন্ট খুলুন 🚀">প্রথম বার রেজিস্ট্রেশন করলে ১০ টাকা বোনাস🚀</h2>
+                <div class="form-group mt-2"><div class="input-wrapper"><i class="fas fa-user"></i><input type="text" id="reg-name" placeholder="Full Name"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-envelope"></i><input type="email" id="reg-email" placeholder="Email Address"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="reg-pass" placeholder="Password"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-gift"></i><input type="text" id="reg-ref" placeholder="Referral Code (Optional)"></div></div>
+                <button class="btn mt-2" onclick="register()" id="btn-reg" class="lang" data-en="Create Account" data-bn="একাউন্ট তৈরি করুন">রেজিস্ট্রেশন বোনাস ১০ টাকা</button>
+                <p class="text-center mt-2" style="font-weight:600; font-size:13px; margin-top:20px; color:var(--text-muted);">আমার আগে একাউন্ট আছে? <span style="color:var(--primary); cursor:pointer; font-weight:800;" onclick="toggleAuth()">লগইন করুন</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏠 MAIN APP -->
+    <div id="main-screen" class="hidden">
+        
+        <div class="header">
+            <div class="header-title" id="page-title"><i class="fas fa-home"></i> <span class="lang" data-en="Dashboard" data-bn="হোমপেজ">Dashboard</span></div>
+            <div class="header-right">
+                <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">BN</button>
+                <div class="wallet-badge"><i class="fas fa-wallet"></i> <span id="top-bal">৳0.0</span></div>
+            </div>
+        </div>
+
+        <!-- 📊 Dashboard -->
+        <div id="view-dashboard" class="page-content anim-fade-up">
+            <div class="balance-card">
+                <i class="fas fa-coins bg-icon"></i>
+                <h4 class="lang" data-en="Current Balance" data-bn="বর্তমান ব্যালেন্স">Current Balance</h4>
+                <h1 id="dash-bal">৳0.00</h1>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item" onclick="switchTab('tasks')"><i class="fas fa-list-check" style="color:#8B5CF6;"></i><span class="lang" data-en="Tasks" data-bn="টাস্ক">Tasks</span></div>
+                <div class="menu-item" onclick="switchTab('facebook')"><i class="fab fa-facebook" style="color:#1877F2;"></i><span class="lang" data-en="FB Sell" data-bn="এফবি সেল">FB Sell</span></div>
+                <div class="menu-item" onclick="switchTab('instagram')"><i class="fab fa-instagram" style="color:#E1306C;"></i><span class="lang" data-en="IG Sell" data-bn="ইন্সটা সেল">IG Sell</span></div>
+                <div class="menu-item" onclick="switchTab('gmail')"><i class="fab fa-google" style="color:#EA4335;"></i><span class="lang" data-en="Gmail" data-bn="জিমেইল">Gmail</span></div>
+                <div class="menu-item" onclick="switchTab('bonus')"><i class="fas fa-gift" style="color:#F59E0B;"></i><span class="lang" data-en="Promo" data-bn="বোনাস">Promo</span></div>
+                <div class="menu-item" onclick="switchTab('refer')"><i class="fas fa-users" style="color:#10B981;"></i><span class="lang" data-en="Refer" data-bn="রেফার">Refer</span></div>
+                <div class="menu-item" onclick="switchTab('wallet')"><i class="fas fa-money-bill-wave" style="color:#2563EB;"></i><span class="lang" data-en="Withdraw" data-bn="উত্তোলন">Withdraw</span></div>
+                <div class="menu-item" onclick="switchTab('support')"><i class="fas fa-headset" style="color:#475569;"></i><span class="lang" data-en="Support" data-bn="সাপোর্ট">Support</span></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box"><i class="fas fa-chart-line text-muted mb-1" style="font-size:24px;"></i><span style="font-size:12px; margin-top:5px; font-weight:600;" class="lang" data-en="Total Earnings" data-bn="মোট আয়">Total Earnings</span><h3 id="dash-total">৳0.00</h3></div>
+                <div class="stat-box"><i class="fas fa-check-circle mb-1" style="color:var(--success); font-size:24px;"></i><span style="font-size:12px; margin-top:5px; font-weight:600;" class="lang" data-en="Tasks Done" data-bn="সম্পন্ন কাজ">Tasks Done</span><h3 id="dash-tasks-count">0</h3></div>
+            </div>
+        </div>
+
+        <!-- 📋 Normal Tasks -->
+        <div id="view-tasks" class="page-content hidden anim-zoom-in">
+            <div id="task-list-container"></div>
+        </div>
+
+        <!-- 📘 Facebook Jobs -->
+        <div id="view-facebook" class="page-content hidden anim-fade-up">
+            <div class="balance-card grad-fb text-left" style="padding:25px 20px;">
+                <h2 style="font-weight:800; font-size:22px;"><i class="fab fa-facebook"></i> Facebook Sell</h2>
+                <p style="font-size:12px; opacity:0.9;" class="lang" data-en="Submit old/new FB accounts" data-bn="আপনার ফেসবুক একাউন্ট সেল করুন">Submit FB accounts</p>
+            </div>
+            <div id="fb-active" class="card mt-2">
+                <div style="background:#EFF6FF; color:#1D4ED8; padding:15px; border-radius:12px; font-weight:800; text-align:center; margin-bottom:20px; font-size:16px;">
+                    <span class="lang" data-en="Reward per ID:" data-bn="প্রতি আইডির মূল্য:">Reward per ID:</span> <span id="fb-reward-amt" style="font-size:20px;">৳0</span>
+                </div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-user"></i><input type="text" id="fb-id" placeholder="Phone or Email"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-lock"></i><input type="text" id="fb-pass" placeholder="Password"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-shield-alt"></i><input type="text" id="fb-2fa" placeholder="2FA Code / Recovery (Optional)"></div></div>
+                <button class="btn" style="background:#1877F2;" onclick="submitJob('facebook')">Submit Profile</button>
+            </div>
+            <div id="fb-inactive" class="closed-box hidden"><i class="fas fa-lock text-danger mb-1" style="font-size:30px;"></i><h3 class="text-danger mt-1">Currently Closed</h3><p id="fb-notice" class="text-muted mt-1"></p></div>
+        </div>
+
+        <!-- 📸 Instagram Jobs -->
+        <div id="view-instagram" class="page-content hidden anim-fade-up">
+            <div class="balance-card grad-ig text-left" style="padding:25px 20px;">
+                <h2 style="font-weight:800; font-size:22px;"><i class="fab fa-instagram"></i> Instagram Sell</h2>
+                <p style="font-size:12px; opacity:0.9;" class="lang" data-en="Submit HQ Instagram accounts" data-bn="আপনার ইন্সটাগ্রাম একাউন্ট সেল করুন">Submit IG accounts</p>
+            </div>
+            <div id="ig-active" class="card mt-2">
+                <div style="background:#FDF2F8; color:#BE185D; padding:15px; border-radius:12px; font-weight:800; text-align:center; margin-bottom:20px; font-size:16px;">
+                    <span class="lang" data-en="Reward per ID:" data-bn="প্রতি আইডির মূল্য:">Reward per ID:</span> <span id="ig-reward-amt" style="font-size:20px;">৳0</span>
+                </div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-at"></i><input type="text" id="ig-id" placeholder="Username or Email"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-lock"></i><input type="text" id="ig-pass" placeholder="Password"></div></div>
+                <button class="btn" style="background:linear-gradient(135deg, #F58529, #DD2A7B);" onclick="submitJob('instagram')">Submit Profile</button>
+            </div>
+            <div id="ig-inactive" class="closed-box hidden"><i class="fas fa-lock text-danger mb-1" style="font-size:30px;"></i><h3 class="text-danger mt-1">Currently Closed</h3><p id="ig-notice" class="text-muted mt-1"></p></div>
+        </div>
+
+        <!-- 📧 Gmail Jobs -->
+        <div id="view-gmail" class="page-content hidden anim-fade-up">
+            <div class="balance-card grad-gmail text-left" style="padding:25px 20px;">
+                <h2 style="font-weight:800; font-size:22px;"><i class="fab fa-google"></i> Gmail Sell</h2>
+                <p style="font-size:12px; opacity:0.9;" class="lang" data-en="Create Gmail with target password" data-bn="নির্ধারিত পাসওয়ার্ড দিয়ে জিমেইল সেল করুন">Create Gmail</p>
+            </div>
+            <div id="gmail-active" class="card mt-2">
+                <div style="background:#FEF2F2; color:#B91C1C; padding:15px; border-radius:12px; font-weight:700; text-align:center; margin-bottom:20px;">
+                    <p class="lang" data-en="Use This Password:" data-bn="এই পাসওয়ার্ড দিতে হবে:" style="font-size:12px; margin-bottom:5px;">Use This Password:</p>
+                    <h3 id="gmail-admin-pass" style="font-size:20px; font-weight:800; letter-spacing:2px; margin-bottom:5px;">******</h3>
+                    <div style="font-weight:800; font-size:14px; margin-top:10px;"><span class="lang" data-en="Reward:" data-bn="মূল্য:">Reward:</span> <span id="gmail-reward-amt" style="font-size:16px;">৳0</span></div>
+                </div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-envelope"></i><input type="email" id="g-id" placeholder="New Gmail Address"></div></div>
+                <div class="form-group"><div class="input-wrapper"><i class="fas fa-key"></i><input type="text" id="g-pass" placeholder="Confirm Password"></div></div>
+                <button class="btn" style="background:#EA4335;" onclick="submitJob('gmail')">Submit Gmail</button>
+            </div>
+            <div id="gmail-inactive" class="closed-box hidden"><i class="fas fa-lock text-danger mb-1" style="font-size:30px;"></i><h3 class="text-danger mt-1">Currently Closed</h3><p id="gmail-notice" class="text-muted mt-1"></p></div>
+        </div>
+
+        <!-- 🎁 Promo Codes -->
+        <div id="view-bonus" class="page-content hidden anim-zoom-in">
+            <div class="balance-card grad-bonus" style="padding:40px 20px;">
+                <i class="fas fa-gift bg-icon"></i>
+                <h2 style="font-weight:800; font-size:24px;" class="lang" data-en="Apply Promo Code" data-bn="প্রোমো কোড">Apply Promo Code</h2>
+                <p style="font-size:12px; opacity:0.9; margin:10px 0 20px;">Get free rewards using admin codes.</p>
+                <div class="form-group mt-2"><input type="text" id="bonus-code-input" placeholder="ENTER CODE" style="text-align:center; font-weight:800; font-size:18px; text-transform:uppercase; letter-spacing:2px; background:rgba(255,255,255,0.9); border:none;"></div>
+                <button class="btn" style="background:#000; color:white;" id="btn-apply-bonus" onclick="applyBonusCode()">Claim Bonus <i class="fas fa-sparkles"></i></button>
+            </div>
+        </div>
+
+        <!-- 👥 Refer -->
+        <div id="view-refer" class="page-content hidden anim-zoom-in">
+            <div class="balance-card" style="background: linear-gradient(135deg, #10B981, #047857);">
+                <i class="fas fa-users bg-icon"></i>
+                <h2 style="font-weight:800;" class="lang" data-en="Invite & Earn" data-bn="রেফার করে আয়">Invite & Earn</h2>
+                <div style="background:rgba(255,255,255,0.2); padding:15px; font-size:28px; font-weight:800; border-radius:16px; margin:20px 0; letter-spacing:3px;" id="refer-code-display">...</div>
+                <button class="btn" style="background:white; color:#047857;" onclick="copyReferCode()"><i class="fas fa-copy"></i> Copy Code</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box"><h5 class="text-muted lang" data-en="Total Referrals" data-bn="মোট রেফার" style="font-size:12px;">Total Referrals</h5><h3 id="refer-count">0</h3></div>
+                <div class="stat-box"><h5 class="text-muted lang" data-en="Ref Earnings" data-bn="রেফার আয়" style="font-size:12px;">Ref Earnings</h5><h3 id="refer-earned">৳0.00</h3></div>
+            </div>
+        </div>
+
+        <!-- 💸 Wallet / Withdraw -->
+        <div id="view-wallet" class="page-content hidden anim-fade-up">
+            <div class="card text-center" style="border:2px solid var(--primary); padding:30px 20px;">
+                <h4 class="text-muted font-weight-bold lang" data-en="Wallet Balance" data-bn="ওয়ালেট ব্যালেন্স" style="margin-bottom:5px;">Wallet Balance</h4>
+                <h1 id="wallet-balance" style="color:var(--primary); font-weight:800; font-size:40px;">৳0.00</h1>
+                <p id="wd-limit-text" style="font-size:12px; font-weight:600; background:var(--primary-light); color:var(--primary); padding:5px 15px; border-radius:50px; display:inline-block; margin-top:10px;">Min: ৳20 | Max: ৳1000</p>
+            </div>
+            <div class="card mt-2">
+                <div class="form-group"><label class="lang" data-en="Payment Method" data-bn="পেমেন্ট মেথড">Payment Method</label><select id="wd-method"></select></div>
+                <div class="form-group"><label class="lang" data-en="Account Number" data-bn="একাউন্ট নাম্বার">Account Number</label><div class="input-wrapper"><i class="fas fa-phone-alt"></i><input type="number" id="wd-number" placeholder="01XXXXXXXXX"></div></div>
+                <div class="form-group"><label class="lang" data-en="Amount (৳)" data-bn="টাকার পরিমান">Amount (৳)</label><div class="input-wrapper"><i class="fas fa-coins"></i><input type="number" id="wd-amount" placeholder="Enter amount"></div></div>
+                <button class="btn btn-success" onclick="submitWithdraw()">Submit Request</button>
+            </div>
+        </div>
+
+        <!-- 🛡️ Strong History System -->
+        <div id="view-history" class="page-content hidden anim-fade-up">
+            <div class="history-filters">
+                <div class="h-tab active" onclick="loadHistory('jobs', this)" class="lang" data-en="Jobs & Tasks" data-bn="কাজ">Jobs & Tasks</div>
+                <div class="h-tab" onclick="loadHistory('withdraws', this)" class="lang" data-en="Withdrawals" data-bn="উত্তোলন">Withdrawals</div>
+            </div>
+            <div id="history-list-container"></div>
+        </div>
+
+        <!-- 🎧 Support -->
+        <div id="view-support" class="page-content hidden anim-zoom-in">
+            <div class="card text-center" style="padding:40px 20px;">
+                <i class="fas fa-headset mb-1" style="font-size:50px; color:var(--primary); margin-bottom:15px;"></i>
+                <h2 style="font-weight:800;">Help Center</h2>
+                <p class="text-muted mt-1 mb-2" style="font-size:13px;">If you have any problem, please contact us.</p>
+                <div id="support-links-page" class="text-left mt-2" style="display:flex; flex-direction:column; gap:12px;">
+                    <!-- Auto updated from DB or hardcoded -->
+                    <a href="#" class="btn btn-outline" style="text-decoration:none;"><i class="fab fa-telegram" style="color:#0088cc;"></i> Official Telegram</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('dashboard', this)"><i class="fas fa-home"></i><span class="lang" data-en="Home" data-bn="হোম">Home</span></div>
+            <div class="nav-item" onclick="switchTab('tasks', this)"><i class="fas fa-list-check"></i><span class="lang" data-en="Tasks" data-bn="কাজ">Tasks</span></div>
+            <div class="nav-item" onclick="switchTab('history', this)"><i class="fas fa-clock-rotate-left"></i><span class="lang" data-en="History" data-bn="হিস্ট্রি">History</span></div>
+            <div class="nav-item" onclick="logout()"><i class="fas fa-sign-out-alt text-danger"></i><span class="lang" data-en="Logout" data-bn="লগআউট">Logout</span></div>
+        </div>
+    </div>
+
+    <!-- 🌟 Modals -->
+    <!-- Notice Modal -->
+    <div id="notice-modal" class="modal-bg hidden">
+        <div class="modal-content anim-zoom-in">
+            <div style="width:70px; height:70px; background:#EFF6FF; border-radius:50%; display:flex; justify-content:center; align-items:center; margin:0 auto 20px; color:var(--primary); font-size:30px;"><i class="fas fa-bell"></i></div>
+            <h2 style="font-weight:800; color:var(--secondary); font-size:22px;" class="lang" data-en="Notice" data-bn="নোটিশ">Notice</h2>
+            <p id="notice-text" class="text-muted" style="font-size:14px; margin:15px 0 25px; line-height:1.6;"></p>
+            <a id="notice-btn" href="#" target="_blank" class="btn hidden mb-1" style="text-decoration:none;"><i class="fas fa-paper-plane"></i> <span class="lang" data-en="Join Now" data-bn="জয়েন করুন">Join Now</span></a>
+            <button class="btn btn-outline" onclick="document.getElementById('notice-modal').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+
+    <!-- Submit Task Modal -->
+    <div id="submit-task-modal" class="modal-bg hidden">
+        <div class="modal-content anim-zoom-in">
+            <h2 style="font-weight:800; margin-bottom:5px;">Submit Proof</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">Provide your proof link below to get rewarded.</p>
+            <div class="form-group"><div class="input-wrapper"><i class="fas fa-link"></i><input type="url" id="submit-link-input" placeholder="Screenshot Link (prnt.sc/...)"></div></div>
+            <div class="form-group"><div class="input-wrapper"><i class="fas fa-user"></i><input type="text" id="submit-user-input" placeholder="Your Username / Phone"></div></div>
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button class="btn btn-outline" style="flex:1" onclick="document.getElementById('submit-task-modal').classList.add('hidden')">Cancel</button>
+                <button class="btn" style="flex:1" onclick="confirmTaskSubmit()">Submit <i class="fas fa-check"></i></button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🔥 FIREBASE & LOGIC -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getDatabase, ref, set, get, update, push, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+    // ✅ Put your exact Firebase Config here:
+    const firebaseConfig = {
+        apiKey: "AIzaSyAVobY_1NPd4_g_IfLxynVu0PG_Nbuqr1Y",
+        authDomain: "taskprobd.firebaseapp.com",
+        databaseURL: "https://taskprobd-default-rtdb.firebaseio.com",
+        projectId: "taskprobd",
+        storageBucket: "taskprobd.firebasestorage.app"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUser = null, userData = {}, appSettings = {}, submittedTasks =[], currentTaskToSubmit = null;
+    let currentLang = 'en';
+
+    // --- 🌐 Translations ---
+    window.toggleLanguage = () => {
+        currentLang = currentLang === 'en' ? 'bn' : 'en';
+        document.getElementById('lang-toggle').innerText = currentLang === 'en' ? 'BN' : 'EN';
+        document.querySelectorAll('.lang').forEach(el => { el.innerText = el.getAttribute(`data-${currentLang}`) || el.innerText; });
+    };
+
+    window.toggleAuth = () => { document.getElementById('login-form').classList.toggle('hidden'); document.getElementById('register-form').classList.toggle('hidden'); };
+    const showMsg = (msg) => alert(msg);
+
+    // --- 🚀 Tabs Navigation ---
+    window.switchTab = (tab, navElement = null) => {
+        document.querySelectorAll('.page-content').forEach(el => { el.classList.add('hidden'); el.classList.remove('anim-fade-up','anim-zoom-in'); });
+        const activeView = document.getElementById(`view-${tab}`);
+        activeView.classList.remove('hidden'); 
+        
+        const titles = { dashboard:'Dashboard', tasks:'Tasks', facebook:'FB Sell', instagram:'IG Sell', gmail:'Gmail', bonus:'Promo Codes', refer:'Refer & Earn', wallet:'Withdraw', history:'History', support:'Support' };
+        const icon = { dashboard:'home', tasks:'list-check', facebook:'facebook', instagram:'instagram', gmail:'google', bonus:'gift', refer:'users', wallet:'wallet', history:'history', support:'headset' }[tab];
+        document.getElementById('page-title').innerHTML = `<i class="fa-solid fa-${icon}"></i> <span class="lang" data-en="${titles[tab]}" data-bn="${titles[tab]}">${titles[tab]}</span>`;
+        if(currentLang==='bn') toggleLanguage();
+
+        if(navElement && navElement.classList.contains('nav-item')) {
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active')); navElement.classList.add('active');
+        }
+        if(tab === 'tasks') loadTasks();
+        if(tab === 'history') loadHistory('jobs', document.querySelector('.h-tab'));
+    };
+
+    // --- 🔐 Auth & Referral Logic ---
+    window.register = async () => {
+        const btn = document.getElementById('btn-reg');
+        const name = document.getElementById('reg-name').value, email = document.getElementById('reg-email').value, pass = document.getElementById('reg-pass').value, refCode = document.getElementById('reg-ref').value;
+        if(!name || !email || !pass) return showMsg("Please fill required fields!");
+
+        btn.innerHTML = `<span class="loader"></span>`; btn.disabled = true;
+        try {
+            const refSnap = await get(ref(db, 'settings/referral'));
+            const refSets = refSnap.exists() ? refSnap.val() : {level1: 0};
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            const uid = cred.user.uid; 
+            const myRefCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+            // Give referrer their bonus
+            if(refCode) {
+                const snap = await get(query(ref(db, 'users'), orderByChild('myRefCode'), equalTo(refCode.toUpperCase())));
+                if(snap.exists()){
+                    const ref1 = Object.keys(snap.val())[0]; const p1 = snap.val()[ref1];
+                    const lvl1Bonus = parseFloat(refSets.level1 || 0);
+                    if(lvl1Bonus > 0) { 
+                        await update(ref(db), {[`users/${ref1}/mainBalance`]: parseFloat(p1.mainBalance || 0) + lvl1Bonus,[`users/${ref1}/refEarnings`]: parseFloat(p1.refEarnings || 0) + lvl1Bonus,
+                            [`users/${ref1}/totalReferrals`]: parseInt(p1.totalReferrals || 0) + 1
+                        });
+                    }
+                }
+            }
+            await set(ref(db, `users/${uid}`), { name, email, myRefCode, mainBalance: 0, totalEarnings: 0, refEarnings: 0, totalReferrals: 0, tasksCompleted: 0, usedCodes: { "dummy": true }, createdAt: new Date().toISOString() });
+            showMsg(`Account Created Successfully!`);
+        } catch (e) { showMsg(e.message); btn.innerHTML = "Create Account"; btn.disabled = false; }
+    };
+
+    window.login = async () => {
+        const btn = document.getElementById('btn-login'), email = document.getElementById('log-email').value, pass = document.getElementById('log-pass').value;
+        if(!email || !pass) return showMsg("Fill fields");
+        btn.innerHTML = `<span class="loader"></span>`; btn.disabled = true;
+        try { await signInWithEmailAndPassword(auth, email, pass); } catch (e) { showMsg(e.message); btn.innerHTML = `Login Securely`; btn.disabled = false; }
+    };
+    window.logout = () => signOut(auth);
+
+    // --- 📡 Realtime Listeners ---
+    onAuthStateChanged(auth, (user) => {
+        if (user) { currentUser = user; document.getElementById('auth-screen').classList.add('hidden'); document.getElementById('main-screen').classList.remove('hidden'); startListeners(user.uid); } 
+        else { currentUser = null; document.getElementById('auth-screen').classList.remove('hidden'); document.getElementById('main-screen').classList.add('hidden'); }
+    });
+
+    function startListeners(uid) {
+        // User Data Sync
+        onValue(ref(db, `users/${uid}`), (snap) => {
+            if (snap.exists()) {
+                userData = snap.val();
+                if(userData.banned) { document.getElementById('banned-screen').classList.remove('hidden'); return; }
+                
+                document.getElementById('dash-bal').innerText = `৳${parseFloat(userData.mainBalance).toFixed(2)}`;
+                document.getElementById('top-bal').innerText = `৳${parseFloat(userData.mainBalance).toFixed(2)}`;
+                document.getElementById('dash-total').innerText = `৳${parseFloat(userData.totalEarnings).toFixed(2)}`;
+                document.getElementById('dash-tasks-count').innerText = userData.tasksCompleted || 0;
+                
+                document.getElementById('refer-code-display').innerText = userData.myRefCode;
+                document.getElementById('refer-count').innerText = userData.totalReferrals || 0;
+                document.getElementById('refer-earned').innerText = `৳${parseFloat(userData.refEarnings||0).toFixed(2)}`;
+                document.getElementById('wallet-balance').innerText = `৳${parseFloat(userData.mainBalance).toFixed(2)}`;
+            }
+        });
+
+        // Track My Submissions to gray out done tasks
+        onValue(query(ref(db, 'submissions'), orderByChild('uid'), equalTo(uid)), snap => {
+            submittedTasks =[]; if(snap.exists()) snap.forEach(c => submittedTasks.push(c.val().taskId));
+        });
+
+        // App Settings Sync
+        onValue(ref(db, 'settings'), (snap) => {
+            if(snap.exists()) {
+                appSettings = snap.val();
+                // Maintenance lock
+                if(appSettings.maintenance) document.getElementById('maintenance-screen').classList.remove('hidden');
+                else document.getElementById('maintenance-screen').classList.add('hidden');
+
+                // Notice Pop-up
+                if(appSettings.notice && appSettings.notice.enabled && !sessionStorage.getItem('noticeSeen')) {
+                    document.getElementById('notice-text').innerText = appSettings.notice.text;
+                    const btn = document.getElementById('notice-btn');
+                    if(appSettings.notice.link) { btn.href = appSettings.notice.link; btn.classList.remove('hidden'); } else { btn.classList.add('hidden'); }
+                    document.getElementById('notice-modal').classList.remove('hidden');
+                    sessionStorage.setItem('noticeSeen', 'true');
+                }
+
+                // Jobs Enable/Disable
+                setupJobBox('facebook', appSettings.facebookJob);
+                setupJobBox('instagram', appSettings.instagramJob);
+                setupJobBox('gmail', appSettings.gmailJob);
+                if(appSettings.gmailJob) document.getElementById('gmail-admin-pass').innerText = appSettings.gmailJob.password || 'N/A';
+
+                // Withdraw Methods
+                if(appSettings.withdraw) {
+                    const sel = document.getElementById('wd-method'); sel.innerHTML = '';
+                    if(appSettings.withdraw.bkash) sel.innerHTML += `<option value="Bkash">Bkash</option>`;
+                    if(appSettings.withdraw.nagad) sel.innerHTML += `<option value="Nagad">Nagad</option>`;
+                    document.getElementById('wd-limit-text').innerText = `Min: ৳${appSettings.withdraw.min} | Max: ৳${appSettings.withdraw.max}`;
+                }
+            }
+        });
+    }
+
+    function setupJobBox(type, data) {
+        const active = document.getElementById(`${type}-active`), inactive = document.getElementById(`${type}-inactive`);
+        if(data && data.enabled) {
+            active.classList.remove('hidden'); inactive.classList.add('hidden');
+            document.getElementById(`${type}-reward-amt`).innerText = `৳${data.price || 0}`;
+        } else {
+            active.classList.add('hidden'); inactive.classList.remove('hidden');
+            document.getElementById(`${type}-notice`).innerText = data ? data.notice : 'Currently closed.';
+        }
+    }
+
+    // --- 📋 Normal Tasks ---
+    async function loadTasks() {
+        const container = document.getElementById('task-list-container'); container.innerHTML = "<div class='text-center mt-2'><span class='loader' style='border-top-color:var(--primary)'></span></div>";
+        try {
+            const snap = await get(ref(db, 'tasks'));
+            if(!snap.exists()) return container.innerHTML = "<p class='text-center text-muted' style='padding:20px;'>No active tasks available right now.</p>";
+            let html = "";
+            snap.forEach(c => {
+                const t = c.val(); const id = c.key;
+                if(!t.enabled) return;
+                const isDone = submittedTasks.includes(id);
+
+                html += `
+                <div class="task-box">
+                    <img src="${t.image}" class="task-img">
+                    <div class="task-content">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                            <h3 style="font-weight:700; font-size:15px; color:var(--secondary);">${t.title}</h3>
+                            <span style="background:var(--primary-light); color:var(--primary); font-weight:800; padding:6px 12px; border-radius:10px;">৳${t.reward}</span>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn btn-outline" style="flex:1" onclick="window.open('${t.link}','_blank')"><i class="fas fa-external-link-alt"></i> Go Task</button>
+                            ${isDone ? `<button class="btn" disabled style="flex:1; background:#CBD5E1;"><i class="fas fa-check"></i> Done</button>` 
+                                     : `<button class="btn" style="flex:1" onclick="openTaskModal('${id}', ${t.reward})"><i class="fas fa-upload"></i> Submit</button>`}
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html || "<p class='text-center text-muted'>No active tasks.</p>";
+        } catch(e) { container.innerHTML = "<p class='text-center text-danger'>Error loading tasks.</p>"; }
+    }
+
+    window.openTaskModal = (id, reward) => { currentTaskToSubmit = { id, reward }; document.getElementById('submit-link-input').value=''; document.getElementById('submit-user-input').value=''; document.getElementById('submit-task-modal').classList.remove('hidden'); };
+    window.confirmTaskSubmit = async () => {
+        const link = document.getElementById('submit-link-input').value, user = document.getElementById('submit-user-input').value;
+        if(!link || !user) return showMsg("Fill both fields!");
+        try {
+            await push(ref(db, 'submissions'), { uid: currentUser.uid, taskId: currentTaskToSubmit.id, type: 'task', proof: { link, username: user }, reward: currentTaskToSubmit.reward, status: 'Pending', date: new Date().toISOString() });
+            showMsg("Proof Submitted successfully!"); document.getElementById('submit-task-modal').classList.add('hidden');
+            loadTasks(); // refresh
+        } catch(e) { showMsg(e.message); }
+    };
+
+    // --- 💼 Job Submission (FB/IG/Gmail) ---
+    window.submitJob = async (type) => {
+        let proof = {};
+        if(type === 'facebook') { proof.id = document.getElementById('fb-id').value; proof.pass = document.getElementById('fb-pass').value; proof.code = document.getElementById('fb-2fa').value; }
+        if(type === 'instagram') { proof.id = document.getElementById('ig-id').value; proof.pass = document.getElementById('ig-pass').value; }
+        if(type === 'gmail') { proof.id = document.getElementById('g-id').value; proof.pass = document.getElementById('g-pass').value; }
+        
+        if(!proof.id || !proof.pass) return showMsg("ID and Password are required!");
+        const reward = appSettings[`${type}Job`]?.price || 0;
+        
+        try { 
+            await push(ref(db, 'submissions'), { uid: currentUser.uid, taskId: `JOB_${Date.now()}`, type: type, proof: proof, reward: reward, status: 'Pending', date: new Date().toISOString() }); 
+            showMsg(`Account Submitted for Review!`); document.querySelectorAll('input[type="text"], input[type="email"]').forEach(i=>i.value='');
+        } catch(e) { showMsg(e.message); }
+    };
+
+    // --- 🎁 Bonus Code Logic ---
+    window.applyBonusCode = async () => {
+        const code = document.getElementById('bonus-code-input').value.toUpperCase().trim();
+        if(!code) return showMsg("Enter a valid code!");
+        const btn = document.getElementById('btn-apply-bonus'); btn.innerHTML = 'Checking...'; btn.disabled = true;
+
+        try {
+            const snap = await get(ref(db, `bonus_codes/${code}`));
+            if(snap.exists()) {
+                const data = snap.val();
+                if(data.active && data.usedCount < data.limit) {
+                    if(userData.usedCodes && userData.usedCodes[code]) {
+                        showMsg("You have already used this code!");
+                    } else {
+                        let updates = {};
+                        updates[`bonus_codes/${code}/usedCount`] = data.usedCount + 1;
+                        if(data.usedCount + 1 >= data.limit) updates[`bonus_codes/${code}/active`] = false;
+                        
+                        updates[`users/${currentUser.uid}/mainBalance`] = parseFloat(userData.mainBalance || 0) + data.amount;
+                        updates[`users/${currentUser.uid}/usedCodes/${code}`] = true;
+                        
+                        await update(ref(db), updates);
+                        showMsg(`Success! ৳${data.amount} Bonus Added to your Wallet! 🎁`);
+                        document.getElementById('bonus-code-input').value = '';
+                    }
+                } else { showMsg("Code is expired or reached limit!"); }
+            } else { showMsg("Invalid Promo Code!"); }
+        } catch(e) { showMsg(e.message); }
+        btn.innerHTML = 'Claim Bonus <i class="fas fa-sparkles"></i>'; btn.disabled = false;
+    };
+
+    // --- 💸 Withdraw Logic ---
+    window.submitWithdraw = async () => {
+        const method = document.getElementById('wd-method').value, num = document.getElementById('wd-number').value, amt = parseFloat(document.getElementById('wd-amount').value);
+        const minWd = appSettings.withdraw?.min || 20, maxWd = appSettings.withdraw?.max || 1000;
+        
+        if(!num || !amt) return showMsg("Fill all fields.");
+        if(amt < minWd || amt > maxWd) return showMsg(`Limit: ৳${minWd} - ৳${maxWd}`);
+        if(amt > userData.mainBalance) return showMsg("Insufficient Wallet Balance!");
+        
+        try { 
+            await update(ref(db, `users/${currentUser.uid}`), { mainBalance: parseFloat(userData.mainBalance) - amt }); 
+            await push(ref(db, 'withdrawals'), { uid: currentUser.uid, method, number: num, amount: amt, status: 'Pending', date: new Date().toISOString() }); 
+            showMsg("Withdraw Request Sent! Wait for admin approval."); document.getElementById('wd-number').value = ''; document.getElementById('wd-amount').value = ''; 
+        } catch(e) { showMsg(e.message); }
+    };
+
+    // --- 🛡️ History System ---
+    window.loadHistory = async (filter, btnEl) => {
+        document.querySelectorAll('.h-tab').forEach(b => b.classList.remove('active')); btnEl.classList.add('active');
+        const container = document.getElementById('history-list-container'); container.innerHTML = "<div class='text-center mt-2'><span class='loader' style='border-top-color:var(--primary)'></span></div>";
+        
+        let html = "";
+        try {
+            if(filter === 'withdraws') {
+                const snap = await get(query(ref(db, 'withdrawals'), orderByChild('uid'), equalTo(currentUser.uid)));
+                if(snap.exists()) snap.forEach(c => html += createHistCard('wallet', c.val().method, `Amount: ৳${c.val().amount}`, c.val().status, c.val().date));
+            }
+            if(filter === 'jobs') {
+                const snap = await get(query(ref(db, 'submissions'), orderByChild('uid'), equalTo(currentUser.uid)));
+                if(snap.exists()) snap.forEach(c => html += createHistCard('check-circle', c.val().type.toUpperCase() + ' Sub', `Reward: ৳${c.val().reward}`, c.val().status, c.val().date));
+            }
+            container.innerHTML = html || "<p class='text-center text-muted mt-2' style='padding:20px;'>No records found.</p>";
+        } catch(e) { container.innerHTML = "<p class='text-center text-danger'>Error loading data.</p>"; }
+    };
+
+    function createHistCard(icon, title, desc, status, dateStr) {
+        const d = new Date(dateStr); const fDate = `${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${d.getMinutes()}`;
+        const bClass = `badge-${status.toLowerCase()}`;
+        return `
+        <div class="history-item">
+            <div style="display:flex; gap:15px; align-items:center;">
+                <div style="width:45px; height:45px; border-radius:12px; background:var(--primary-light); color:var(--primary); display:flex; justify-content:center; align-items:center; font-size:20px;"><i class="fas fa-${icon}"></i></div>
+                <div class="h-info"><h4>${title}</h4><p>${desc} • ${fDate}</p></div>
+            </div>
+            <div class="badge ${bClass}">${status}</div>
+        </div>`;
+    }
+
+    window.copyReferCode = () => { navigator.clipboard.writeText(userData.myRefCode); showMsg("Copied!"); };
+</script>
+</body>
+</html>
